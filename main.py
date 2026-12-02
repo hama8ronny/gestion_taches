@@ -22,7 +22,7 @@ def ajouter_tache():
 
 def afficher_taches():
     if len(taches) == 0:
-        print("Aucune tâche pour le moment.")
+        print("Aucune tâche ne correspond à ce mot-clé.")
         return
     for i, titre in enumerate(taches, start=1):
         print(f"{i}. {titre}")
