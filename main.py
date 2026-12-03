@@ -54,6 +54,24 @@ def modifier_tache(taches):
     except ValueError:
         print("Veuillez entrer un nombre.")
 
+def supprimer_tache(taches):
+    if not taches:
+        print("Aucune tâche à supprimer.")
+        return
+    for i, t in enumerate(taches, 1):
+        print(f"{i}. {t}")
+    try:
+        numero = int(input("Numéro de la tâche à supprimer : "))
+        if 1 <= numero <= len(taches):
+            if input("Confirmer (o/n) ? ").lower() == "o":
+                taches.pop(numero - 1)
+                print("Tâche supprimée.")
+        else:
+            print("Numéro inexistant.")
+    except ValueError:
+        print("Veuillez entrer un nombre.")
+
+
 def main():
     choix = ""
     while choix != "0":
