@@ -24,8 +24,9 @@ def afficher_taches():
     if len(taches) == 0:
         print("Aucune tâche ne correspond à ce mot-clé.")
         return
-    for i, titre in enumerate(taches, start=1):
-        print(f"{i}. {titre}")
+    for i, t in enumerate(taches, 1):
+        etat = "Terminée" if t["terminee"] else "À faire"
+        print(f"{i}. {t['titre']} [{etat}]")
 
 
 def rechercher_tache():
@@ -71,6 +72,19 @@ def supprimer_tache(taches):
     except ValueError:
         print("Veuillez entrer un nombre.")
 
+def terminer_tache(taches):
+    if not taches:
+        print("Aucune tâche.")
+        return
+    try:
+        numero = int(input("Numéro de la tâche terminée : "))
+        if 1 <= numero <= len(taches):
+            taches[numero - 1]["terminee"] = True
+            print("Tâche marquée comme terminée.")
+        else:
+            print("Numéro inexistant.")
+    except ValueError:
+        print("Veuillez entrer un nombre.")
 
 def main():
     choix = ""
